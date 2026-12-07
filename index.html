@@ -19,6 +19,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
@@ -136,6 +138,7 @@
       font-weight: 700;
       font-size: 0.95rem;
       transition: background 0.2s;
+      display: inline-block;
     }
 
     .btn-primary:hover {
@@ -151,10 +154,28 @@
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-block;
     }
 
     .btn-secondary:hover {
       border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-linkedin {
+      background: #0a66c2;
+      color: #ffffff;
+      border: 1px solid #0a66c2;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-block;
+    }
+
+    .btn-linkedin:hover {
+      background: #004182;
       text-decoration: none;
     }
 
@@ -336,11 +357,41 @@
     }
 
     footer {
+      background: #0b1120;
       border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
+      padding: 4rem 1.5rem;
       text-align: center;
+    }
+
+    .contact-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .contact-container h2 {
+      font-size: 1.8rem;
+      margin: 0.5rem 0 0.85rem;
+      color: var(--text);
+    }
+
+    .contact-container p.lead {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .copyright {
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
     }
 
     .lang-en { display: none; }
@@ -385,6 +436,10 @@
         <a href="Dossier_GIS_Julian_Maldonado.pdf" class="btn-secondary" target="_blank">
           <span class="lang-es">Descargar Dossier PDF</span>
           <span class="lang-en">Download PDF Dossier</span>
+        </a>
+        <a href="#contacto" class="btn-secondary">
+          <span class="lang-es">Contactar</span>
+          <span class="lang-en">Get in Touch</span>
         </a>
       </div>
     </div>
@@ -611,4 +666,86 @@
           <h4>CRS &amp; Geodesy</h4>
           <ul>
             <li>POSGAR 2007 Faja 3 (EPSG:5345)</li>
-            <li>WGS 84 / UTM Zone
+            <li>WGS 84 / UTM Zone 19S &amp; 20S</li>
+            <li>WGS 84 Geographic (EPSG:4326)</li>
+            <li>Planimetric Area &amp; Distance Integrity</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h4>Domain Applications</h4>
+          <ul>
+            <li>AgTech &amp; Precision Agriculture</li>
+            <li>Energy &amp; Hydrocarbon Environmental Audit</li>
+            <li>Post-Fire Severity &amp; Erosion Risk</li>
+            <li>Land Use / Land Cover (LULC) Mapping</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACTO -->
+  <footer id="contacto">
+    <div class="contact-container">
+      <div class="badge">
+        <span class="lang-es">Contacto Profesional</span>
+        <span class="lang-en">Professional Contact</span>
+      </div>
+      <h2>
+        <span class="lang-es">¿Conversamos sobre proyectos GIS o Teledetección?</span>
+        <span class="lang-en">Let’s discuss GIS &amp; Remote Sensing opportunities</span>
+      </h2>
+      <p class="lead">
+        <span class="lang-es">Disponible para posiciones como Analista GIS / Remote Sensing, consultoría espacial y proyectos en AgTech, Energía y Ambiente. San Luis, Argentina (Modalidad Remota / Híbrida).</span>
+        <span class="lang-en">Available for GIS / Remote Sensing Analyst roles, spatial consulting, and projects in AgTech, Energy, and Environmental Monitoring. San Luis, Argentina (Remote / Hybrid).</span>
+      </p>
+
+      <div class="contact-buttons">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=julianmaldo03@gmail.com&su=Contacto%20Portafolio%20GIS%20-%20Juli%C3%A1n%20Maldonado" target="_blank" rel="noopener" class="btn-primary">
+          <span class="lang-es">Enviar Email (Gmail)</span>
+          <span class="lang-en">Send Email (Gmail)</span>
+        </a>
+
+        <button onclick="copyEmail(this)" class="btn-secondary">
+          julianmaldo03@gmail.com
+        </button>
+
+        <a href="https://github.com/julianmaldonado-gis" target="_blank" rel="noopener" class="btn-secondary">
+          GitHub
+        </a>
+
+        <a href="https://www.linkedin.com/search/results/all/?keywords=Julian%20Maldonado%20Teledeteccion" target="_blank" rel="noopener" class="btn-linkedin">
+          LinkedIn
+        </a>
+      </div>
+
+      <p class="copyright">
+        © 2026 Julián Maldonado • Tecnicatura Universitaria en Teledetección y SIG (UNSL)
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'es';
+
+    function toggleLang() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.querySelectorAll('.lang-es').forEach(el => {
+        el.style.display = currentLang === 'es' ? 'inline' : 'none';
+      });
+      document.querySelectorAll('.lang-en').forEach(el => {
+        el.style.display = currentLang === 'en' ? 'inline' : 'none';
+      });
+      document.getElementById('langToggle').textContent = currentLang === 'es' ? 'EN / English' : 'ES / Español';
+    }
+
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('julianmaldo03@gmail.com');
+      const original = 'julianmaldo03@gmail.com';
+      btn.textContent = currentLang === 'es' ? '¡Correo copiado!' : 'Email copied!';
+      setTimeout(() => { btn.textContent = original; }, 2500);
+    }
+  </script>
+</body>
+</html>
