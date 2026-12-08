@@ -139,6 +139,41 @@
     }
     .card:hover { transform: translateY(-3px); border-color: var(--accent); }
 
+    .card-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-gallery figure {
+      margin: 0;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-gallery img {
+      display: block;
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      transition: transform 0.25s;
+    }
+
+    .card-gallery figure:hover img {
+      transform: scale(1.03);
+    }
+
+    .card-gallery figcaption {
+      padding: 0.35rem 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .card-tag {
       font-size: 0.78rem;
       font-weight: 700;
@@ -184,6 +219,51 @@
     .skill-box ul { list-style: none; color: var(--muted); font-size: 0.92rem; }
     .skill-box li { margin-bottom: 0.35rem; }
 
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-content {
+      max-width: 920px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .close-btn {
+      background: var(--accent);
+      color: #06281e;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     footer {
       max-width: 1120px;
       margin: 0 auto;
@@ -202,6 +282,7 @@
       .nav-links { display: none; }
       .hero { padding: 3rem 1.2rem 2.5rem; }
       section { padding: 2.5rem 1.2rem; }
+      .card-gallery img { height: 110px; }
     }
   </style>
 </head>
@@ -227,6 +308,7 @@
   <p data-es="Estudiante avanzado de la Tecnicatura Universitaria en Teledetección y Sistemas de Información Geográfica (UNSL) con formación previa en Biotecnología. Especializado en procesamiento en la nube con Google Earth Engine (JavaScript), cartografía técnica en QGIS y estandarización de bases de datos espaciales." data-en="Senior student in the University Degree in Remote Sensing and Geographic Information Systems (UNSL) with a background in Biotechnology. Specialized in cloud earth observation with Google Earth Engine (JavaScript), technical cartography in QGIS, and spatial database standardization.">Estudiante avanzado de la Tecnicatura Universitaria en Teledetección y Sistemas de Información Geográfica (UNSL) con formación previa en Biotecnología. Especializado en procesamiento en la nube con Google Earth Engine (JavaScript), cartografía técnica en QGIS y estandarización de bases de datos espaciales.</p>
   <div class="cta-group">
     <a href="#proyectos" class="btn-primary" data-es="Ver Proyectos Aplicados" data-en="View Applied Projects">Ver Proyectos Aplicados</a>
+    <a href="Dossier_GIS_Julian_Maldonado.pdf" target="_blank" rel="noopener" class="btn-secondary" data-es="Dossier Técnico (PDF)" data-en="Technical Dossier (PDF)">Dossier Técnico (PDF)</a>
     <a href="https://www.linkedin.com/in/julian-maldonado-gis/" target="_blank" rel="noopener" class="btn-secondary">LinkedIn</a>
     <a href="mailto:julianmaldo03@gmail.com" class="btn-secondary" data-es="Contactar" data-en="Get in Touch">Contactar</a>
   </div>
@@ -234,11 +316,21 @@
 
 <section id="proyectos">
   <h2 class="section-title" data-es="Proyectos Geoespaciales Aplicados" data-en="Applied Geospatial Projects">Proyectos Geoespaciales Aplicados</h2>
-  <p class="section-sub" data-es="Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales." data-en="Reproducible workflows integrating multispectral optical sensors, digital elevation models, and vector databases.">Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales.</p>
+  <p class="section-sub" data-es="Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales. Tocá cualquier imagen para ampliarla." data-en="Reproducible workflows integrating multispectral optical sensors, digital elevation models, and vector databases. Tap any image to zoom.">Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales. Tocá cualquier imagen para ampliarla.</p>
 
   <div class="projects-grid">
     <article class="card">
       <div>
+        <div class="card-gallery">
+          <figure onclick="openLightbox('proyecto4_lapampa.png', 'Ambientación intra-lote — La Pampa')">
+            <img src="proyecto4_lapampa.png" alt="Ambientación agrícola en La Pampa" loading="lazy" />
+            <figcaption data-es="Ambientación La Pampa" data-en="La Pampa Zoning">Ambientación La Pampa</figcaption>
+          </figure>
+          <figure onclick="openLightbox('grafico_fenologia_lapampa.png', 'Curva fenológica — La Pampa')">
+            <img src="grafico_fenologia_lapampa.png" alt="Gráfico fenológico La Pampa" loading="lazy" />
+            <figcaption data-es="Gráfico fenología" data-en="Phenology Chart">Gráfico fenología</figcaption>
+          </figure>
+        </div>
         <div class="card-tag" data-es="AgTech • Agricultura de Precisión" data-en="AgTech • Precision Agriculture">AgTech • Agricultura de Precisión</div>
         <h3 data-es="Zonificación Intra-Lote y Dinámica Fenológica (La Pampa)" data-en="Intra-Field Zoning &amp; Phenological Dynamics (La Pampa)">Zonificación Intra-Lote y Dinámica Fenológica (La Pampa)</h3>
         <p data-es="Análisis multitemporal de vigor vegetativo e hídrico mediante series Sentinel-2 para delimitación de ambientes productivos y prescripción variable." data-en="Multitemporal vegetative and water vigor analysis using Sentinel-2 time series for management zone delineation and variable-rate prescription.">Análisis multitemporal de vigor vegetativo e hídrico mediante series Sentinel-2 para delimitación de ambientes productivos y prescripción variable.</p>
@@ -254,6 +346,12 @@
 
     <article class="card">
       <div>
+        <div class="card-gallery">
+          <figure onclick="openLightbox('proyecto5_vacamuerta.png', 'Detección de infraestructura y pendientes — Vaca Muerta')">
+            <img src="proyecto5_vacamuerta.png" alt="Análisis geoespacial en Vaca Muerta" loading="lazy" />
+            <figcaption data-es="Huella y pendientes" data-en="Footprint &amp; Slopes">Huella y pendientes</figcaption>
+          </figure>
+        </div>
         <div class="card-tag" data-es="Energía • Auditoría Ambiental" data-en="Energy • Environmental Audit">Energía • Auditoría Ambiental</div>
         <h3 data-es="Detección de Infraestructura y Riesgo Erosivo (Vaca Muerta)" data-en="Infrastructure Detection &amp; Erosion Risk (Vaca Muerta)">Detección de Infraestructura y Riesgo Erosivo (Vaca Muerta)</h3>
         <p data-es="Cuantificación multianual (2019–2026) de expansión de locaciones y caminos hidrocarburíferos cruzada con modelos de pendiente topográfica." data-en="Multi-year quantification (2019–2026) of well pad and access road expansion intersected with topographic slope models.">Cuantificación multianual (2019–2026) de expansión de locaciones y caminos hidrocarburíferos cruzada con modelos de pendiente topográfica.</p>
@@ -269,9 +367,23 @@
 
     <article class="card">
       <div>
+        <div class="card-gallery">
+          <figure onclick="openLightbox('proyecto1_dnbr.png', 'Severidad post-incendio dNBR — Sierras de San Luis')">
+            <img src="proyecto1_dnbr.png" alt="Severidad post-incendio dNBR en San Luis" loading="lazy" />
+            <figcaption data-es="dNBR San Luis" data-en="San Luis dNBR">dNBR San Luis</figcaption>
+          </figure>
+          <figure onclick="openLightbox('proyecto3_bdg_sanluis.png', 'Base de datos geoespacial — San Luis')">
+            <img src="proyecto3_bdg_sanluis.png" alt="Base de datos geoespacial San Luis" loading="lazy" />
+            <figcaption data-es="BDG San Luis" data-en="San Luis Geodatabase">BDG San Luis</figcaption>
+          </figure>
+          <figure onclick="openLightbox('proyecto2_catamarca.png', 'Análisis territorial — Catamarca')">
+            <img src="proyecto2_catamarca.png" alt="Análisis territorial en Catamarca" loading="lazy" />
+            <figcaption data-es="Cartografía Catamarca" data-en="Catamarca Mapping">Cartografía Catamarca</figcaption>
+          </figure>
+        </div>
         <div class="card-tag" data-es="Gestión Ambiental • Cartografía Base" data-en="Environmental Management • Base Mapping">Gestión Ambiental • Cartografía Base</div>
-        <h3 data-es="Severidad Post-Incendio (dNBR) y Bases GeoPackage (San Luis)" data-en="Post-Fire Severity (dNBR) &amp; GeoPackage Databases (San Luis)">Severidad Post-Incendio (dNBR) y Bases GeoPackage (San Luis)</h3>
-        <p data-es="Mapeo de severidad de quemado en las Sierras de San Luis y diseño de arquitectura de datos vectoriales estandarizados para catastro y ambiente." data-en="Burn severity mapping in Sierras de San Luis and standardized vector database architecture for cadastral and environmental workflows.">Mapeo de severidad de quemado en las Sierras de San Luis y diseño de arquitectura de datos vectoriales estandarizados para catastro y ambiente.</p>
+        <h3 data-es="Severidad dNBR, Bases GeoPackage y Cartografía Regional" data-en="dNBR Severity, GeoPackage Databases &amp; Regional Mapping">Severidad dNBR, Bases GeoPackage y Cartografía Regional</h3>
+        <p data-es="Mapeo de severidad de quemado (dNBR), diseño de bases vectoriales estandarizadas (.gpkg) y análisis cartográfico territorial en San Luis, La Pampa y Catamarca." data-en="Burn severity mapping (dNBR), standardized vector geodatabases (.gpkg), and territorial cartographic analysis across San Luis, La Pampa, and Catamarca.">Mapeo de severidad de quemado (dNBR), diseño de bases vectoriales estandarizadas (.gpkg) y análisis cartográfico territorial en San Luis, La Pampa y Catamarca.</p>
         <div class="metrics" data-es="<strong>Resultados:</strong> Clasificación espectral dNBR y estructuración GeoPackage (.gpkg) bajo POSGAR 2007 Faja 3 (EPSG:5345)." data-en="<strong>Results:</strong> dNBR spectral classification and GeoPackage (.gpkg) structuring under POSGAR 2007 Zone 3 (EPSG:5345)."><strong>Resultados:</strong> Clasificación espectral dNBR y estructuración GeoPackage (.gpkg) bajo POSGAR 2007 Faja 3 (EPSG:5345).</div>
       </div>
       <div class="tags">
@@ -330,6 +442,16 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button class="close-btn" onclick="closeLightbox()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <script>
   let currentLang = 'es';
   function toggleLanguage() {
@@ -340,6 +462,22 @@
       el.innerHTML = el.getAttribute('data-' + currentLang);
     });
   }
+
+  function openLightbox(src, caption) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxImg').alt = caption;
+    document.getElementById('lightboxCaption').textContent = caption;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightboxImg').src = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
 </script>
 
 </body>
