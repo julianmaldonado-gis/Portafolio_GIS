@@ -18,7 +18,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -51,28 +50,11 @@
       gap: 1rem;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.3px;
-      color: var(--text);
-    }
-
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; color: var(--text); }
     .brand span { color: var(--accent); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-left: 1rem;
-      font-weight: 500;
-    }
-
+    .nav-actions { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-links a { color: var(--muted); font-size: 0.92rem; margin-left: 1rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     .lang-btn {
@@ -86,11 +68,7 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
-    .lang-btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
+    .lang-btn:hover { background: var(--accent); color: var(--bg); }
 
     .hero {
       max-width: 1120px;
@@ -111,24 +89,10 @@
       margin-bottom: 1rem;
     }
 
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { max-width: 780px; color: var(--muted); font-size: 1.08rem; margin-bottom: 2rem; }
 
-    .hero p {
-      max-width: 780px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 2rem;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
     .btn-primary {
       background: var(--accent);
@@ -136,4 +100,247 @@
       padding: 0.75rem 1.35rem;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.9
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { max-width: 1120px; margin: 0 auto; padding: 3.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .section-title { font-size: 1.65rem; margin-bottom: 0.5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.2rem; font-size: 0.98rem; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.1rem; }
+
+    .metrics {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 3px solid var(--accent);
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.3rem;
+    }
+    .skill-box h4 { color: var(--accent); margin-bottom: 0.6rem; font-size: 1rem; }
+    .skill-box ul { list-style: none; color: var(--muted); font-size: 0.92rem; }
+    .skill-box li { margin-bottom: 0.35rem; }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.2rem 2.5rem; }
+      section { padding: 2.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">Julián Maldonado <span>| GIS &amp; Remote Sensing</span></div>
+    <div class="nav-actions">
+      <nav class="nav-links">
+        <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+        <a href="#stack" data-es="Stack Técnico" data-en="Tech Stack">Stack Técnico</a>
+        <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+      </nav>
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="badge" data-es="Teledetección Satelital • SIG • Análisis Espacial" data-en="Satellite Remote Sensing • GIS • Spatial Analysis">Teledetección Satelital • SIG • Análisis Espacial</span>
+  <h1 data-es="Transformando datos satelitales en decisiones territoriales y productivas" data-en="Turning satellite imagery into actionable territorial &amp; agronomic insights">Transformando datos satelitales en decisiones territoriales y productivas</h1>
+  <p data-es="Estudiante avanzado de la Tecnicatura Universitaria en Teledetección y Sistemas de Información Geográfica (UNSL) con formación previa en Biotecnología. Especializado en procesamiento en la nube con Google Earth Engine (JavaScript), cartografía técnica en QGIS y estandarización de bases de datos espaciales." data-en="Senior student in the University Degree in Remote Sensing and Geographic Information Systems (UNSL) with a background in Biotechnology. Specialized in cloud earth observation with Google Earth Engine (JavaScript), technical cartography in QGIS, and spatial database standardization.">Estudiante avanzado de la Tecnicatura Universitaria en Teledetección y Sistemas de Información Geográfica (UNSL) con formación previa en Biotecnología. Especializado en procesamiento en la nube con Google Earth Engine (JavaScript), cartografía técnica en QGIS y estandarización de bases de datos espaciales.</p>
+  <div class="cta-group">
+    <a href="#proyectos" class="btn-primary" data-es="Ver Proyectos Aplicados" data-en="View Applied Projects">Ver Proyectos Aplicados</a>
+    <a href="https://www.linkedin.com/in/julian-maldonado-gis/" target="_blank" rel="noopener" class="btn-secondary">LinkedIn</a>
+    <a href="mailto:julianmaldo03@gmail.com" class="btn-secondary" data-es="Contactar" data-en="Get in Touch">Contactar</a>
+  </div>
+</div>
+
+<section id="proyectos">
+  <h2 class="section-title" data-es="Proyectos Geoespaciales Aplicados" data-en="Applied Geospatial Projects">Proyectos Geoespaciales Aplicados</h2>
+  <p class="section-sub" data-es="Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales." data-en="Reproducible workflows integrating multispectral optical sensors, digital elevation models, and vector databases.">Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales.</p>
+
+  <div class="projects-grid">
+    <article class="card">
+      <div>
+        <div class="card-tag" data-es="AgTech • Agricultura de Precisión" data-en="AgTech • Precision Agriculture">AgTech • Agricultura de Precisión</div>
+        <h3 data-es="Zonificación Intra-Lote y Dinámica Fenológica (La Pampa)" data-en="Intra-Field Zoning &amp; Phenological Dynamics (La Pampa)">Zonificación Intra-Lote y Dinámica Fenológica (La Pampa)</h3>
+        <p data-es="Análisis multitemporal de vigor vegetativo e hídrico mediante series Sentinel-2 para delimitación de ambientes productivos y prescripción variable." data-en="Multitemporal vegetative and water vigor analysis using Sentinel-2 time series for management zone delineation and variable-rate prescription.">Análisis multitemporal de vigor vegetativo e hídrico mediante series Sentinel-2 para delimitación de ambientes productivos y prescripción variable.</p>
+        <div class="metrics" data-es="<strong>Resultados:</strong> 1.356,63 ha zonificadas en 3 ambientes productivos (NDVI / NDWI) bajo proyección UTM 20S." data-en="<strong>Results:</strong> 1,356.63 ha zoned into 3 productivity zones (NDVI / NDWI) under UTM Zone 20S."><strong>Resultados:</strong> 1.356,63 ha zonificadas en 3 ambientes productivos (NDVI / NDWI) bajo proyección UTM 20S.</div>
+      </div>
+      <div class="tags">
+        <span class="tag">Google Earth Engine</span>
+        <span class="tag">Sentinel-2</span>
+        <span class="tag">NDVI / NDWI</span>
+        <span class="tag">QGIS</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-tag" data-es="Energía • Auditoría Ambiental" data-en="Energy • Environmental Audit">Energía • Auditoría Ambiental</div>
+        <h3 data-es="Detección de Infraestructura y Riesgo Erosivo (Vaca Muerta)" data-en="Infrastructure Detection &amp; Erosion Risk (Vaca Muerta)">Detección de Infraestructura y Riesgo Erosivo (Vaca Muerta)</h3>
+        <p data-es="Cuantificación multianual (2019–2026) de expansión de locaciones y caminos hidrocarburíferos cruzada con modelos de pendiente topográfica." data-en="Multi-year quantification (2019–2026) of well pad and access road expansion intersected with topographic slope models.">Cuantificación multianual (2019–2026) de expansión de locaciones y caminos hidrocarburíferos cruzada con modelos de pendiente topográfica.</p>
+        <div class="metrics" data-es="<strong>Resultados:</strong> 199,41 ha de nueva huella detectada y 7,89 ha críticas emplazadas en pendientes &gt; 8 % (DEM SRTM)." data-en="<strong>Results:</strong> 199.41 ha of new footprint detected and 7.89 critical ha located on slopes &gt; 8% (SRTM DEM)."><strong>Resultados:</strong> 199,41 ha de nueva huella detectada y 7,89 ha críticas emplazadas en pendientes &gt; 8 % (DEM SRTM).</div>
+      </div>
+      <div class="tags">
+        <span class="tag">GEE (JavaScript)</span>
+        <span class="tag">Sentinel-2 / Landsat</span>
+        <span class="tag">DEM SRTM</span>
+        <span class="tag">Análisis Espacial</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-tag" data-es="Gestión Ambiental • Cartografía Base" data-en="Environmental Management • Base Mapping">Gestión Ambiental • Cartografía Base</div>
+        <h3 data-es="Severidad Post-Incendio (dNBR) y Bases GeoPackage (San Luis)" data-en="Post-Fire Severity (dNBR) &amp; GeoPackage Databases (San Luis)">Severidad Post-Incendio (dNBR) y Bases GeoPackage (San Luis)</h3>
+        <p data-es="Mapeo de severidad de quemado en las Sierras de San Luis y diseño de arquitectura de datos vectoriales estandarizados para catastro y ambiente." data-en="Burn severity mapping in Sierras de San Luis and standardized vector database architecture for cadastral and environmental workflows.">Mapeo de severidad de quemado en las Sierras de San Luis y diseño de arquitectura de datos vectoriales estandarizados para catastro y ambiente.</p>
+        <div class="metrics" data-es="<strong>Resultados:</strong> Clasificación espectral dNBR y estructuración GeoPackage (.gpkg) bajo POSGAR 2007 Faja 3 (EPSG:5345)." data-en="<strong>Results:</strong> dNBR spectral classification and GeoPackage (.gpkg) structuring under POSGAR 2007 Zone 3 (EPSG:5345)."><strong>Resultados:</strong> Clasificación espectral dNBR y estructuración GeoPackage (.gpkg) bajo POSGAR 2007 Faja 3 (EPSG:5345).</div>
+      </div>
+      <div class="tags">
+        <span class="tag">dNBR</span>
+        <span class="tag">QGIS</span>
+        <span class="tag">GeoPackage / PostGIS</span>
+        <span class="tag">EPSG:5345</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="stack">
+  <h2 class="section-title" data-es="Stack Técnico y Competencias" data-en="Technical Stack &amp; Core Skills">Stack Técnico y Competencias</h2>
+  <p class="section-sub" data-es="Herramientas, sensores y estándares geodésicos utilizados en producción." data-en="Tools, satellite sensors, and geodetic standards applied in production.">Herramientas, sensores y estándares geodésicos utilizados en producción.</p>
+
+  <div class="skills-grid">
+    <div class="skill-box">
+      <h4 data-es="Teledetección &amp; Cloud" data-en="Remote Sensing &amp; Cloud">Teledetección &amp; Cloud</h4>
+      <ul>
+        <li>Google Earth Engine (JavaScript API)</li>
+        <li>Sentinel-2 MSI • Landsat 8/9 OLI</li>
+        <li>Índices espectrales (NDVI, NDWI, NBR/dNBR)</li>
+        <li>Clasificación supervisada (CART) y series temporales</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <h4 data-es="SIG &amp; Cartografía" data-en="GIS &amp; Cartography">SIG &amp; Cartografía</h4>
+      <ul>
+        <li>QGIS (Procesamiento, Modelador Gráfico, Layouts)</li>
+        <li>Análisis vectorial, álgebra de mapas y DEM (SRTM)</li>
+        <li>Sistemas de referencia: POSGAR 2007, UTM, WGS84</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <h4 data-es="Bases de Datos &amp; Estándares" data-en="Databases &amp; Standards">Bases de Datos &amp; Estándares</h4>
+      <ul>
+        <li>GeoPackage (.gpkg), Shapefile, GeoJSON</li>
+        <li>SQL Espacial / PostGIS</li>
+        <li>Servicios OGC (WMS, WFS, WCS)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div>
+    <strong>Julián Maldonado</strong> — San Luis, Argentina<br />
+    <span data-es="Tecnicatura Universitaria en Teledetección y SIG (UNSL)" data-en="University Degree in Remote Sensing &amp; GIS (UNSL)">Tecnicatura Universitaria en Teledetección y SIG (UNSL)</span>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:julianmaldo03@gmail.com">julianmaldo03@gmail.com</a>
+    <a href="https://wa.me/5492302555560" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.linkedin.com/in/julian-maldonado-gis/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/julianmaldonado-gis" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  let currentLang = 'es';
+  function toggleLanguage() {
+    currentLang = currentLang === 'es' ? 'en' : 'es';
+    document.documentElement.lang = currentLang;
+    document.getElementById('langToggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
+    document.querySelectorAll('[data-es]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+  }
+</script>
+
+</body>
+</html>
