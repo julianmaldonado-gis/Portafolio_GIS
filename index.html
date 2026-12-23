@@ -139,6 +139,68 @@
     }
     .card:hover { transform: translateY(-3px); border-color: var(--accent); }
 
+    .card-featured {
+      grid-column: 1 / -1;
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--surface) 38%);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn-card {
+      background: var(--accent);
+      color: #06281e;
+      padding: 0.55rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-card:hover { background: var(--accent-hover); text-decoration: none; }
+
+    .btn-card-outline {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-card-outline:hover { border-color: var(--accent); }
+
+    .embed-box {
+      display: none;
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #020617;
+    }
+    .embed-box.open { display: block; }
+    .embed-box iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: 0;
+    }
+    .embed-note {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-light);
+      border-top: 1px solid var(--border);
+    }
+
     .card-gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -283,6 +345,7 @@
       .hero { padding: 3rem 1.2rem 2.5rem; }
       section { padding: 2.5rem 1.2rem; }
       .card-gallery img { height: 110px; }
+      .embed-box iframe { height: 380px; }
     }
   </style>
 </head>
@@ -319,6 +382,34 @@
   <p class="section-sub" data-es="Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales. Tocá cualquier imagen para ampliarla." data-en="Reproducible workflows integrating multispectral optical sensors, digital elevation models, and vector databases. Tap any image to zoom.">Flujos de trabajo reproducibles con sensores ópticos multiespectrales, modelos digitales de elevación y bases vectoriales. Tocá cualquier imagen para ampliarla.</p>
 
   <div class="projects-grid">
+    <article class="card card-featured">
+      <div>
+        <div class="card-tag" data-es="App Interactiva • Monitoreo Atmosférico en Tiempo Real" data-en="Interactive App • Near-Real-Time Atmospheric Monitoring">App Interactiva • Monitoreo Atmosférico en Tiempo Real</div>
+        <h3 data-es="Nowcasting Convectivo en San Luis con GOES-19 ABI (Banda 13)" data-en="Convective Nowcasting in San Luis with GOES-19 ABI (Band 13)">Nowcasting Convectivo en San Luis con GOES-19 ABI (Banda 13)</h3>
+        <p data-es="Aplicación web publicada en Google Earth Engine para el seguimiento de núcleos convectivos y tormentas sobre San Luis y el centro de Argentina mediante radiancia/temperatura de brillo infrarroja térmica (Banda 13, 10,3 µm)." data-en="Web application published on Google Earth Engine to monitor convective cells and storms over San Luis and central Argentina using thermal infrared brightness temperature (Band 13, 10.3 µm).">Aplicación web publicada en Google Earth Engine para el seguimiento de núcleos convectivos y tormentas sobre San Luis y el centro de Argentina mediante radiancia/temperatura de brillo infrarroja térmica (Banda 13, 10,3 µm).</p>
+        <div class="card-actions">
+          <a href="https://ultra-aquifer-505417-v4.projects.earthengine.app/view/nowcasting-san-luis" target="_blank" rel="noopener" class="btn-card" data-es="Abrir App en GEE" data-en="Open GEE App">Abrir App en GEE</a>
+          <button type="button" class="btn-card-outline" id="toggleNowcastingEmbed" onclick="toggleNowcastingEmbed()" data-es="Mostrar visor embebido" data-en="Toggle embedded viewer">Mostrar visor embebido</button>
+        </div>
+        <div class="embed-box" id="nowcastingEmbedBox">
+          <iframe
+            id="nowcastingIframe"
+            data-src="https://ultra-aquifer-505417-v4.projects.earthengine.app/view/nowcasting-san-luis"
+            title="Nowcasting Convectivo en San Luis — Google Earth Engine App"
+            loading="lazy"
+            allowfullscreen></iframe>
+          <div class="embed-note" data-es="Si el visor queda en blanco por restricciones del navegador o de GEE, usá el botón «Abrir App en GEE»." data-en="If the embedded frame stays blank due to browser or GEE restrictions, use the «Open GEE App» button.">Si el visor queda en blanco por restricciones del navegador o de GEE, usá el botón «Abrir App en GEE».</div>
+        </div>
+        <div class="metrics" data-es="<strong>Alcance:</strong> Monitoreo continuo GOES-19 ABI Band 13 • Región: San Luis y centro de Argentina • Publicación: GEE Apps." data-en="<strong>Scope:</strong> Continuous GOES-19 ABI Band 13 monitoring • Region: San Luis &amp; central Argentina • Deployment: GEE Apps."><strong>Alcance:</strong> Monitoreo continuo GOES-19 ABI Band 13 • Región: San Luis y centro de Argentina • Publicación: GEE Apps.</div>
+      </div>
+      <div class="tags">
+        <span class="tag">GEE Apps</span>
+        <span class="tag">GOES-19 ABI</span>
+        <span class="tag">Band 13 IR</span>
+        <span class="tag">Nowcasting</span>
+      </div>
+    </article>
+
     <article class="card">
       <div>
         <div class="card-gallery">
@@ -404,8 +495,8 @@
     <div class="skill-box">
       <h4 data-es="Teledetección &amp; Cloud" data-en="Remote Sensing &amp; Cloud">Teledetección &amp; Cloud</h4>
       <ul>
-        <li>Google Earth Engine (JavaScript API)</li>
-        <li>Sentinel-2 MSI • Landsat 8/9 OLI</li>
+        <li>Google Earth Engine (JavaScript API &amp; Apps)</li>
+        <li>GOES-19 ABI • Sentinel-2 MSI • Landsat 8/9 OLI</li>
         <li>Índices espectrales (NDVI, NDWI, NBR/dNBR)</li>
         <li>Clasificación supervisada (CART) y series temporales</li>
       </ul>
@@ -461,6 +552,19 @@
     document.querySelectorAll('[data-es]').forEach(el => {
       el.innerHTML = el.getAttribute('data-' + currentLang);
     });
+  }
+
+  function toggleNowcastingEmbed() {
+    const box = document.getElementById('nowcastingEmbedBox');
+    const iframe = document.getElementById('nowcastingIframe');
+    const btn = document.getElementById('toggleNowcastingEmbed');
+    const isOpen = box.classList.toggle('open');
+    if (isOpen && !iframe.src) {
+      iframe.src = iframe.getAttribute('data-src');
+    }
+    btn.textContent = isOpen
+      ? (currentLang === 'es' ? 'Ocultar visor embebido' : 'Hide embedded viewer')
+      : (currentLang === 'es' ? 'Mostrar visor embebido' : 'Toggle embedded viewer');
   }
 
   function openLightbox(src, caption) {
